@@ -95,6 +95,7 @@ sc.frame_step = STEP
 sc.render.filepath = os.path.join(OUTDIR, '')
 sc.render.image_settings.file_format = 'PNG'
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(D, 'eluna_anim.blend'))
-sc.frame_start, sc.frame_end = F0, F1
-bpy.ops.render.render(animation=True)
-print('DONE', F0, F1)
+if os.environ.get('NOANIM') != '1':
+    sc.frame_start, sc.frame_end = F0, F1
+    bpy.ops.render.render(animation=True)
+    print('DONE', F0, F1)
