@@ -73,34 +73,34 @@ html,body{{margin:0;background:#000}}
 .moon{{position:absolute;right:-170px;top:-190px;width:520px;height:520px;background:url({u('moon.png')}) center/contain no-repeat;opacity:.9}}
 .logo{{position:absolute;left:72px;top:200px;display:flex;align-items:center;gap:16px;font-family:Unbounded;font-weight:400;font-size:28px;letter-spacing:10px}}
 .logo img{{width:46px;height:46px;object-fit:contain}}
-.ph{{position:absolute;left:72px;top:290px;width:936px;height:560px;display:grid;grid-template-columns:624px 288px;gap:24px}}
-.hero{{height:560px;border-radius:30px;background-size:cover;background-repeat:no-repeat;
+.ph{{position:absolute;left:72px;top:290px;width:936px;height:500px;display:grid;grid-template-columns:624px 288px;gap:24px}}
+.hero{{height:500px;border-radius:30px;background-size:cover;background-repeat:no-repeat;
   box-shadow:0 0 0 1px rgba(255,255,255,.10),0 40px 80px -30px rgba(0,0,0,.9)}}
 .ths{{display:grid;grid-template-rows:repeat(3,1fr);gap:16px}}
 .th{{height:auto;border-radius:22px;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(255,255,255,.10)}}
-.txt{{position:absolute;left:72px;right:72px;top:880px}}
-.kicker{{margin:0;display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:22px;letter-spacing:7px;text-transform:uppercase;color:var(--acc)}}
-.kicker span{{padding:8px 18px;border:1px solid var(--acc);border-radius:999px;font-size:17px;letter-spacing:4px;opacity:.85}}
-h1{{margin:14px 0 0;font-family:Unbounded;font-weight:300;font-size:54px;line-height:1.08;letter-spacing:-1px}}
+.txt{{position:absolute;left:72px;right:72px;top:818px}}
+.kicker{{margin:0;display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:25px;letter-spacing:6px;text-transform:uppercase;color:var(--acc)}}
+.kicker span{{padding:8px 18px;border:1px solid var(--acc);border-radius:999px;font-size:19px;letter-spacing:4px;opacity:.85}}
+h1{{margin:12px 0 0;font-family:Unbounded;font-weight:300;font-size:58px;line-height:1.08;letter-spacing:-1px}}
 h1 em{{font-style:normal;color:var(--acc)}}
-.who{{margin:14px 0 0;font-size:24px;color:#AEB6CC}}
-.lbl{{margin:28px 0 0;font-weight:500;font-size:20px;letter-spacing:6px;text-transform:uppercase;color:var(--acc)}}
+.who{{margin:12px 0 0;font-size:29px;color:#C9D0E2}}
+.lbl{{margin:24px 0 0;font-weight:600;font-size:23px;letter-spacing:5px;text-transform:uppercase;color:var(--acc)}}
 .res{{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}}
-.res li{{padding:13px 0 14px;border-top:1px solid rgba(213,220,236,.18)}}
-.res b{{display:block;font-family:Unbounded;font-weight:400;font-size:23px;line-height:1.2;color:#fff}}
-.res p{{margin:6px 0 0;font-size:19px;line-height:1.3;color:#AEB6CC}}
+.res li{{padding:12px 0 13px;border-top:1px solid rgba(213,220,236,.18)}}
+.res b{{display:block;font-family:Unbounded;font-weight:400;font-size:27px;line-height:1.2;color:#fff}}
+.res p{{margin:5px 0 0;font-size:23px;line-height:1.28;color:#C2C9DB}}
 .facts{{margin:10px 0 0;padding:16px 0 0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(213,220,236,.18)}}
-.facts b{{display:block;font-family:Unbounded;font-weight:300;font-size:30px;line-height:1.05;color:var(--acc);white-space:nowrap}}
-.facts span{{display:block;margin-top:8px;font-size:19px;color:#AEB6CC}}
+.facts b{{display:block;font-family:Unbounded;font-weight:300;font-size:34px;line-height:1.05;color:var(--acc);white-space:nowrap}}
+.facts span{{display:block;margin-top:6px;font-size:23px;color:#C2C9DB}}
 .price{{margin-top:22px;padding-top:22px;border-top:1px solid rgba(213,220,236,.25)}}
 .deal{{display:flex;align-items:center;gap:22px;margin-bottom:10px}}
 .tag{{padding:9px 22px 10px;border-radius:999px;background:var(--acc);color:#06113d;font-family:Unbounded;font-weight:500;font-size:24px}}
-.was{{font-size:24px;color:#AEB6CC}} .was s{{font-family:Unbounded;font-weight:300;font-size:32px;color:#F2EEE4;margin-left:8px;text-decoration-thickness:3px;text-decoration-color:#FF6B6B}}
+.was{{font-size:26px;color:#AEB6CC}} .was s{{font-family:Unbounded;font-weight:300;font-size:32px;color:#F2EEE4;margin-left:8px;text-decoration-thickness:3px;text-decoration-color:#FF6B6B}}
 .new{{margin:0;font-family:Unbounded;font-weight:300;font-size:92px;line-height:1.05;color:#fff;white-space:nowrap}}
 .row{{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}}
-.sz{{font-size:25px;font-weight:500;color:#fff}}
-.note{{font-size:21px;color:#AEB6CC}} .save{{font-size:25px;font-weight:600;color:#9FE3BF}}
-.wa{{margin:10px 0 0;font-size:21px;color:#8E99BB}}
+.sz{{font-size:28px;font-weight:500;color:#fff}}
+.note{{font-size:25px;color:#C2C9DB}} .save{{font-size:28px;font-weight:600;color:#9FE3BF}}
+.wa{{margin:8px 0 0;font-size:25px;color:#AEB6CC}}
 '''
 html = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
