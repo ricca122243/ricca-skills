@@ -6,7 +6,7 @@ u = lambda n: f"data:image/{'png' if n.endswith('png') else 'jpeg'};base64," + b
 M = {
  'air': dict(acc='#D5DCEC', kicker='Eluna Air · 220 мм', tier='Базовая', h1='Лёгкий<br><em>старт.</em>',
    who='Для гостевой, детской или съёмной квартиры', price='125 000', old=None, disc=None,
-   right='<span class="note">1800 × 2000 — 141 000 ₸</span>', hero='50% 50%', thumbs=['full', 'side', 'hand']),
+   right='<span class="note">1800 × 2000 — 141 000 ₸</span>', hero='50% 45%', src='royal', thumbs=['full', 'side', 'macro']),
  'balance': dict(acc='#9FC4FF', kicker='Eluna Balance · 230–250 мм', tier='Pro', h1='Поддержка<br><em>на каждый день.</em>',
    who='Для тех, кто спит на матрасе каждую ночь', price='220 000', old=None, disc=None,
    right='<span class="note">1800 × 2000 — 236 000 ₸</span>', hero='50% 45%', thumbs=['full', 'side', 'macro']),
@@ -15,7 +15,7 @@ M = {
    right='<span class="save">Экономия 70 000 ₸</span>', hero='50% 40%', thumbs=['full', 'side', 'macro']),
  'royal': dict(acc='#C9BCFF', kicker='Eluna Royal · 300 мм', tier='Флагман', h1='Всё лучшее ELUNA —<br><em>в одном матрасе.</em>',
    who='Собирается под ваш вес', price='1 240 000', old='1 380 000', disc='Скидка 10 %',
-   right='<span class="save">Экономия 140 000 ₸</span>', hero='50% 45%', thumbs=['full', 'side', 'macro']),
+   right='<span class="save">Экономия 140 000 ₸</span>', hero='50% 50%', src='air', thumbs=['full', 'side', 'hand']),
 }
 
 INFO = {
@@ -45,11 +45,11 @@ def card(k, c):
     res = ''.join(f'<li><b>{a}</b><p>{b}</p></li>' for a, b in items)
     fa = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in FACTS.get(k, []))
     fa = f'<p class="lbl">В цифрах</p><ul class="facts">{fa}</ul>' if fa else ''
-    th = ''.join(f'<div class="th" style="background-image:url({u(f"{k}_{a}.jpg")})"></div>' for a in c['thumbs'])
+    th = ''.join(f'<div class="th" style="background-image:url({u(f"{c.get('src', k)}_{a}.jpg")})"></div>' for a in c['thumbs'])
     return f'''<div class="card" id="{k}" style="--acc:{c['acc']}">
   <div class="stars"></div><div class="moon"></div>
   <div class="logo"><img src="{u('mark.png')}" alt=""><span>ELUNA</span></div>
-  <div class="ph"><div class="hero" style="background-image:url({u(k + '_hero.jpg')});background-position:{c['hero']}"></div>
+  <div class="ph"><div class="hero" style="background-image:url({u(c.get('src', k) + '_hero.jpg')});background-position:{c['hero']}"></div>
   <div class="ths">{th}</div></div>
   <div class="txt">
     <p class="kicker">{c['kicker']}<span>{c['tier']}</span></p>
