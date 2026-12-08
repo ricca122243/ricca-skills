@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELUNA — всё для хорошего сна</title>
+<meta name="description" content="Матрасы ручной сборки, подушки, топперы, одеяла, бельё и кровати. Алматы, доставка по Казахстану.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg0:#000; --bg1:#010208; --bg2:#030a2a; --bg3:#06113d;
+  --ink:#EEF1F8; --mute:#AEB6CC; --dim:#8E99BB; --line:rgba(213,220,236,.16);
+  --acc:#8FA6E0; --air:#D5DCEC; --balance:#9FC4FF; --prime:#E3C98A; --royal:#C9BCFF;
+  --card:rgba(10,24,80,.22); --ok:#9FE3BF;
+  --wrap:1200px; --r:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;
+  background:linear-gradient(180deg,var(--bg0) 0,var(--bg1) 900px,var(--bg2) 2600px,var(--bg3) 100%);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:url(img/stars.png) 50% 0/1920px auto repeat;opacity:.45}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:300;letter-spacing:-.02em;margin:0}
+.wrap{position:relative;z-index:1;width:min(var(--wrap),100% - 48px);margin:0 auto}
+.kicker{margin:0 0 14px;font-weight:500;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--acc)}
+.lead{color:var(--mute);font-size:18px;max-width:640px}
+section{position:relative;z-index:1;padding:110px 0}
+.sec-head{margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,4.4vw,54px);line-height:1.06}
+.sec-head h2 em{font-style:normal;color:var(--acc)}
+.sec-head .lead{margin-top:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
+  font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.btn-fill{background:#fff;color:#06113d}
+.btn-fill:hover{background:#DCE4FA}
+.btn-line{border-color:rgba(213,220,236,.4);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(1,2,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 18px Unbounded,sans-serif;letter-spacing:.42em}
+.logo img{width:32px;height:32px;object-fit:contain}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:#fff}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+
+/* hero */
+.hero{padding:90px 0 70px;overflow:hidden}
+.hero .moon{position:absolute;z-index:0;right:-140px;top:-120px;width:560px;height:560px;background:url(img/moon.png) center/contain no-repeat;opacity:.85;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,80px);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{margin:22px 0 34px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:42px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.hero .facts b{display:block;font:300 22px Unbounded,sans-serif;color:#fff;margin-bottom:2px}
+.hero-pic{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 90px -40px #000}
+.hero-pic img{width:100%;height:100%;object-fit:cover}
+.hero-pic span{position:absolute;left:18px;bottom:18px;padding:10px 16px;border-radius:999px;background:rgba(1,2,8,.66);backdrop-filter:blur(8px);font-size:14px}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
+.cat:hover{border-color:rgba(213,220,236,.45);transform:translateY(-3px)}
+.cat .ill{position:absolute;inset:0 0 auto 0;height:62%;display:grid;place-items:center}
+.cat .ill svg{width:62%;max-width:150px;height:auto;color:var(--acc);opacity:.9}
+.cat.photo .ill{height:100%}
+.cat.photo .ill img{width:100%;height:100%;object-fit:cover}
+.cat.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(1,2,8,.88))}
+.cat h3{position:relative;z-index:1;font-size:21px;line-height:1.15}
+.cat p{position:relative;z-index:1;margin:6px 0 0;font-size:14px;color:var(--mute)}
+
+/* models */
+.models{display:flex;flex-direction:column;gap:28px}
+.model{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:30px;background:var(--card);overflow:hidden}
+.model:nth-child(even) .gal{order:2}
+.gal{padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px}
+.gal .main{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#111}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.gal .thumbs{display:flex;flex-direction:column;gap:12px}
+.gal .thumbs button{padding:0;border:1px solid transparent;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:none;opacity:.7;transition:opacity .2s,border-color .2s}
+.gal .thumbs button[aria-pressed=true]{opacity:1;border-color:var(--c)}
+.gal .thumbs img{width:100%;height:100%;object-fit:cover}
+.info{padding:40px 40px 36px;display:flex;flex-direction:column}
+.info .row1{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.info .name{font:500 13px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--c)}
+.badge{padding:7px 14px;border:1px solid var(--c);border-radius:999px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.info h3{margin-top:14px;font-size:clamp(28px,3vw,40px);line-height:1.08}
+.info h3 em{font-style:normal;color:var(--c)}
+.info .who{margin:12px 0 0;color:var(--mute)}
+.spec{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.spec li{padding:12px 0;border-top:1px solid var(--line)}
+.spec b{display:block;font:400 16px Unbounded,sans-serif;line-height:1.25}
+.spec span{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{padding:6px 12px;border-radius:999px;background:rgba(213,220,236,.08);font-size:13px;color:var(--mute)}
+.buy{margin-top:auto;padding-top:26px}
+.deal{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.tag{padding:6px 14px;border-radius:999px;background:var(--c);color:#06113d;font:500 14px Unbounded,sans-serif}
+.was{color:var(--mute);font-size:15px}.was s{text-decoration-color:#FF6B6B;text-decoration-thickness:2px}
+.price{font:300 clamp(36px,4vw,52px)/1.05 Unbounded,sans-serif;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:8px;font-size:14px;color:var(--mute)}
+.sub .save{color:var(--ok);font-weight:600}
+.buy .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.model.flag{border-color:rgba(201,188,255,.55);background:linear-gradient(135deg,rgba(60,50,150,.35),rgba(10,24,80,.25))}
+.model.flag .info{padding:48px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.qbox{border:1px solid var(--line);border-radius:30px;padding:34px;background:var(--card)}
+.q{border:0;margin:0 0 26px;padding:0}
+.q legend{font:400 18px Unbounded,sans-serif;margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(213,220,236,.3);font-size:15px;cursor:pointer;transition:background .2s,border-color .2s}
+.opts input:checked+span{background:#fff;color:#06113d;border-color:#fff}
+.opts input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
+.result{margin-top:8px;padding:24px;border-radius:20px;background:rgba(213,220,236,.07);display:none}
+.result.on{display:block}
+.result .rn{font:400 26px Unbounded,sans-serif}
+.result p{margin:8px 0 18px;color:var(--mute)}
+
+/* compare */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:15px}
+th,td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:var(--mute)}
+thead th{font:400 16px Unbounded,sans-serif;color:#fff}
+thead th small{display:block;margin-top:4px;font:400 12px Inter;color:var(--dim)}
+td.y{color:#fff} td.n{color:#4D5677}
+.col-royal{background:rgba(201,188,255,.08)}
+tbody tr:last-child td{border-bottom:0}
+
+/* sleep goods */
+.goods{display:flex;flex-direction:column;gap:22px}
+.good{display:grid;grid-template-columns:260px 1fr auto;gap:36px;align-items:center;padding:30px 34px;border:1px solid var(--line);border-radius:26px;background:var(--card)}
+.good .ill{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(143,166,224,.16),transparent 70%),rgba(1,2,8,.35)}
+.good .ill svg{width:58%;color:var(--acc)}
+.good h3{font-size:28px}
+.good p{margin:10px 0 0;color:var(--mute);max-width:560px}
+.good ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.good li{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.good .side{text-align:right}
+.good .side .p{font:300 22px Unbounded,sans-serif;white-space:nowrap}
+.good .side small{display:block;margin:4px 0 16px;color:var(--dim)}
+.set{margin-top:28px;padding:36px;border-radius:30px;border:1px solid rgba(143,166,224,.45);background:linear-gradient(135deg,rgba(40,70,190,.30),rgba(10,24,80,.2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.set h3{font-size:28px}
+.set p{margin:8px 0 0;color:var(--mute);max-width:620px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why div{padding:28px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.why b{display:block;font:400 19px Unbounded,sans-serif;line-height:1.2}
+.why p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.layers{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.layers img{border-radius:24px;background:#000}
+.layers ol{margin:0;padding:0;list-style:none;counter-reset:l}
+.layers li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--line)}
+.layers li::before{content:"0" counter(l);font:300 15px Unbounded;color:var(--acc);padding-top:3px}
+.layers li b{font-weight:500}
+.layers li span{grid-column:2;color:var(--mute);font-size:15px}
+
+/* delivery */
+.del{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.del img{border-radius:24px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.sizes span{padding:14px;border-radius:14px;border:1px solid var(--line);text-align:center;font:300 15px Unbounded}
+
+/* footer */
+.final{text-align:center;padding:120px 0 140px}
+.final h2{font-size:clamp(34px,5vw,64px);line-height:1.05}
+.final .lead{margin:18px auto 32px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px 0 110px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* sticky mobile */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+.sticky .btn{width:100%;box-shadow:0 18px 40px -10px #000}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.cat,.btn{transition:none}}
+
+@media (max-width:1100px){
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:1fr 1fr}
+  .good{grid-template-columns:180px 1fr}
+  .good .side{grid-column:1/-1;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .good .side small{margin:0}
+}
+@media (max-width:900px){
+  .nav,.top .btn{display:none}
+  .burger{display:grid;place-items:center}
+  .nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;padding:8px 24px 20px;background:rgba(1,2,8,.96);border-bottom:1px solid var(--line)}
+  .nav.open a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:#fff}
+  section{padding:76px 0}
+  .hero{padding:48px 0}
+  .hero .wrap,.quiz,.layers,.del{grid-template-columns:1fr}
+  .hero .moon{width:340px;height:340px;right:-120px;top:-80px}
+  .model,.model.flag{grid-template-columns:minmax(0,1fr)}
+  .model:nth-child(even) .gal{order:0}
+  .info,.model.flag .info{padding:8px 22px 28px}
+  .gal{grid-template-columns:minmax(0,1fr);padding:14px}
+  .gal .main{aspect-ratio:4/3}
+  .gal .thumbs{flex-direction:row}
+  .gal .thumbs button{flex:1 1 0;min-width:0}
+  .sticky{display:block}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .cats{grid-template-columns:1fr 1fr;gap:12px}
+  .cat{min-height:220px;padding:16px}
+  .cat h3{font-size:17px}
+  .cat:first-child{grid-column:1/-1;min-height:260px}
+  .spec{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .good{grid-template-columns:1fr;padding:22px;gap:18px}
+  .good .ill{aspect-ratio:16/9}
+  .good .ill svg{width:34%}
+  .qbox{padding:22px}
+  .set{padding:24px}
+  .sizes{grid-template-columns:1fr 1fr}
+  .tbl-wrap{border-radius:18px}
+  table{min-width:0;font-size:12px;table-layout:fixed}
+  th,td{padding:11px 4px}
+  th:first-child,td:first-child{width:34%;padding-left:12px;line-height:1.3}
+  thead th{font-size:11px}
+  thead th small{font-size:9.5px;line-height:1.25}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ELUNA — на главную"><img src="img/mark.png" alt=""><span>ELUNA</span></a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#mattresses">Матрасы</a>
+      <a href="#goods">Подушки и бельё</a>
+      <a href="#beds">Кровати</a>
+      <a href="#quiz">Подбор</a>
+      <a href="#delivery">Доставка</a>
+    </nav>
+    <a class="btn btn-fill" data-wa="Здравствуйте! Хочу подобрать товары для сна ELUNA">Написать в WhatsApp</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker">ELUNA · Sleep</p>
+      <h1>Всё для хорошего сна.<br><em>В одном месте.</em></h1>
+      <p class="lead">Матрасы ручной сборки, подушки, топперы, одеяла, бельё и кровати. Подберём комплект под ваш вес, привычки и спальню.</p>
+      <div class="ctas">
+        <a class="btn btn-fill" href="#quiz">Подобрать матрас</a>
+        <a class="btn btn-line" href="#catalog">Смотреть каталог</a>
+      </div>
+      <div class="facts">
+        <div><b>Алматы</b>ручная сборка</div>
+        <div><b>4 модели</b>от 125 000 ₸</div>
+        <div><b>Зима / лето</b>две стороны</div>
+      </div>
+    </div>
+    <div class="hero-pic">
+      <img src="img/royal-full.webp" alt="Матрас ELUNA Royal на кровати из светлого дуба" fetchpriority="high">
+      <span>Eluna Royal · флагман</span>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Каталог</p>
+      <h2>Что нужно <em>для сна.</em></h2>
+    </div>
+    <div class="cats reveal">
+      <a class="cat photo" href="#mattresses">
+        <div class="ill"><img src="img/prime-full.webp" alt="" loading="lazy"></div>
+        <h3>Матрасы</h3><p>4 модели · от 125 000 ₸</p>
+      </a>
+      <a class="cat" href="#pillows">
+        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 26c0-9 8-14 18-14h56c10 0 18 5 18 14v28c0 9-8 14-18 14H32c-10 0-18-5-18-14z"/><path d="M14 40c10-6 20-6 30 0s20 6 32 0 20-6 30 0"/></svg></div>
+        <h3>Подушки</h3><p>Под позу сна</p>
+      </a>
+      <a class="cat" href="#toppers">
+        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 34l26-14h74L84 34z"/><path d="M10 34v8l74 0 26-14v-8"/><path d="M84 34v8"/><path d="M10 50l26-12M10 58h74l26-14"/></svg></div>
+        <h3>Топперы</h3><p>Мягче старый матрас</p>
+      </a>
+      <a class="cat" href="#bedding">
+        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c16-8 32 8 48 0s32-8 48 0v40c-16-8-32 8-48 0s-32-8-48 0z"/><path d="M12 42c16-8 32 8 48 0s32-8 48 0"/></svg></div>
+        <h3>Одеяла и бельё</h3><p>Тёплое и дышащее</p>
+      </a>
+      <a class="cat" href="#beds">
+        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 18v50M106 40v28M14 40h92M14 52h92"/><path d="M14 18h22a6 6 0 016 6v16"/><path d="M50 40v12M68 40v12M86 40v12"/></svg></div>
+        <h3>Кровати и основания</h3><p>Под размер матраса</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="mattresses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Матрасы ELUNA</p>
+      <h2>Четыре модели. <em>Одна — под вас.</em></h2>
+      <p class="lead">Все цены за размер 1600 × 2000 мм. Собираем вручную в Алматы, у каждой модели две стороны: одна теплее на зиму, другая прохладнее на лето.</p>
+    </div>
+    <div class="models" id="models"></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap quiz">
+    <div class="sec-head reveal">
+      <p class="kicker">Подбор за минуту</p>
+      <h2>Ответьте на три вопроса — <em>подскажем модель.</em></h2>
+      <p class="lead">Точнее подберём в WhatsApp: спросим про вес, позу сна и спину.</p>
+    </div>
+    <form class="qbox reveal" id="qform" onsubmit="return false">
+      <fieldset class="q"><legend>Для кого матрас?</legend>
+        <div class="opts">
+          <label><input type="radio" name="who" value="guest"><span>Гостевая или детская</span></label>
+          <label><input type="radio" name="who" value="daily"><span>Сплю каждую ночь</span></label>
+          <label><input type="radio" name="who" value="two"><span>Спим вдвоём</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q"><legend>Какая жёсткость удобнее?</legend>
+        <div class="opts">
+          <label><input type="radio" name="firm" value="soft"><span>Мягче</span></label>
+          <label><input type="radio" name="firm" value="mid"><span>Средняя</span></label>
+          <label><input type="radio" name="firm" value="hard"><span>Потвёрже</span></label>
+          <label><input type="radio" name="firm" value="diff"><span>У нас разные</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q"><legend>Что важнее всего?</legend>
+        <div class="opts">
+          <label><input type="radio" name="goal" value="price"><span>Разумная цена</span></label>
+          <label><input type="radio" name="goal" value="back"><span>Опора для спины</span></label>
+          <label><input type="radio" name="goal" value="best"><span>Лучшее без компромиссов</span></label>
+        </div>
+      </fieldset>
+      <div class="result" id="qres" aria-live="polite">
+        <div class="rn" id="qname"></div>
+        <p id="qwhy"></p>
+        <a class="btn btn-fill" id="qbtn">Обсудить в WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Сравнение</p>
+      <h2>Чем модели <em>отличаются.</em></h2>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Что внутри</th><th>Air<small>220 мм</small></th><th>Balance<small>230–250 мм</small></th><th>Prime<small>280 мм</small></th><th class="col-royal">Royal<small>300 мм · под вас</small></th></tr></thead>
+        <tbody id="ctbl"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="goods">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Для хорошего сна</p>
+      <h2>Матрас — половина сна. <em>Вот вторая.</em></h2>
+      <p class="lead">Подушка, топпер, одеяло и основание работают вместе с матрасом. Подберём всё в одном стиле и под один размер.</p>
+    </div>
+    <div class="goods" id="goodslist"></div>
+    <div class="set reveal">
+      <div>
+        <h3>Комплект для сна</h3>
+        <p>Матрас, подушки, одеяло и бельё под один размер кровати. Соберём под ваш бюджет и привезём вместе.</p>
+      </div>
+      <a class="btn btn-fill" data-wa="Здравствуйте! Хочу собрать комплект для сна ELUNA: матрас, подушки, одеяло и бельё">Собрать комплект</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Почему ELUNA</p>
+      <h2>Мы знаем, <em>что внутри.</em></h2>
+    </div>
+    <div class="why reveal">
+      <div><b>Ручная сборка</b><p>Каждый матрас собирают мастера в нашем цехе в Алматы.</p></div>
+      <div><b>Материалы из Японии</b><p>Часть материалов получаем из Японии. <span class="ph">[уточнить: какие именно]</span></p></div>
+      <div><b>Зима и лето</b><p>Две стороны: одна теплее, другая прохладнее.</p></div>
+      <div><b>Свой размер</b><p>Royal соберём под ваш вес и любой размер кровати.</p></div>
+    </div>
+    <div class="layers reveal">
+      <img src="img/exploded.webp" alt="Слои матраса ELUNA в разрезе" loading="lazy">
+      <ol>
+        <li><b>Хлопковый чехол</b><span>Дышит — на матрасе не жарко.</span></li>
+        <li><b>Латекс</b><span>Снимает давление с плеч и бёдер.</span></li>
+        <li><b>Memory-пена с гелем</b><span>Принимает форму тела и не греет.</span></li>
+        <li><b>Натуральный кокос</b><span>Держит спину ровно всю ночь.</span></li>
+        <li><b>Пружины в карманах</b><span>Партнёр не будит, без скрипа.</span></li>
+        <li><b>Еврокаркас</b><span>Края не проседают, на матрасе удобно сидеть.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="wrap del">
+    <div class="reveal">
+      <p class="kicker">Размеры и доставка</p>
+      <h2 style="font-size:clamp(30px,4vw,48px);line-height:1.08">Привезём <em style="font-style:normal;color:var(--acc)">по всему Казахстану.</em></h2>
+      <p class="lead" style="margin-top:16px">Стандартные размеры — в наличии или под заказ. Нестандартный размер рассчитает мастер.</p>
+      <div class="sizes"><span>900 × 2000</span><span>1200 × 2000</span><span>1400 × 2000</span><span>1600 × 2000</span><span>1800 × 2000</span><span>Свой размер</span></div>
+      <a class="btn btn-line" data-wa="Здравствуйте! Хочу узнать про доставку и размеры ELUNA">Узнать сроки доставки</a>
+    </div>
+    <img class="reveal" src="img/kzmap.webp" alt="Карта Казахстана" loading="lazy">
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <p class="kicker">ELUNA</p>
+    <h2>Спокойной ночи<br>начинается здесь.</h2>
+    <p class="lead">Напишите, какой размер кровати и как вам удобнее спать. Ответим и подберём за пару минут.</p>
+    <a class="btn btn-fill" data-wa="Здравствуйте! Помогите подобрать матрас ELUNA">Подобрать в WhatsApp</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© ELUNA · Алматы · доставка по Казахстану</span>
+    <span><a href="#" id="factoryLink">Как мы делаем матрасы</a> · <a data-wa="Здравствуйте!">+7 707 955 08 08</a></span>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn btn-fill" data-wa="Здравствуйте! Хочу подобрать матрас ELUNA">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+  Написать в WhatsApp</a></div>
+
+<script>
+// ===== Все цены и данные — в одном месте =====
+const PHONE = '77079550808';
+const FACTORY_URL = '../factory/index.html'; // ссылка на сайт о производстве
+const MODELS = [
+  { id:'air', c:'var(--air)', name:'Eluna Air', h:'220 мм', badge:'Базовая', title:'Лёгкий <em>старт.</em>',
+    who:'Для гостевой, детской или съёмной квартиры. Мягкая или средняя жёсткость.',
+    price:'125 000', old:null, disc:null, p18:'141 000 ₸',
+    spec:[['Ортопена 20 мм','Мягкий верх.'],['Армированные пружины','Держат форму.'],['Кокос 10 мм','Одна сторона чуть жёстче.'],['Две стороны','Зима и лето.']],
+    pics:['hand','full','side','macro'] },
+  { id:'balance', c:'var(--balance)', name:'Eluna Balance', h:'230–250 мм', badge:'Pro', title:'Поддержка <em>на каждый день.</em>',
+    who:'Для тех, кто спит на матрасе каждую ночь. Средняя жёсткость.',
+    price:'220 000', old:null, disc:null, p18:'236 000 ₸',
+    spec:[['Два слоя кокоса','20 и 10 мм — ровная опора.'],['Армированные пружины','Надёжная опора.'],['Усиленный каркас','Крепкие края.'],['Ортопена 20 мм','Мягкий верх.']],
+    pics:['hero','full','side','macro'] },
+  { id:'prime', c:'var(--prime)', name:'Eluna Prime', h:'280 мм', badge:'Выбор ELUNA', title:'Выбирают <em>раз и надолго.</em>',
+    who:'Латекс и кокос с двух сторон. Жёсткость выше средней.',
+    price:'280 000', old:'350 000', disc:'−20 %', p18:'296 000 ₸', save:'Экономия 70 000 ₸',
+    spec:[['Лёгкий микромассаж','Латекс 20 мм с двух сторон.'],['Спина ровно всю ночь','Кокос 20 мм держит опору.'],['Не жарко','Хлопковый чехол ручной работы.'],['Партнёр не будит','Пружины в карманах, без скрипа.'],['Зима и лето','Две стороны.'],['Края не проседают','Еврокаркас, плотность 22.']],
+    pics:['hand','full','side','macro'] },
+  { id:'royal', c:'var(--royal)', name:'Eluna Royal', h:'300 мм · под ваш вес', badge:'Флагман', title:'Всё лучшее ELUNA — <em>в одном матрасе.</em>',
+    who:'Собирается под ваш вес и размер. Состав подбираем вместе с мастером.',
+    price:'1 240 000', old:'1 380 000', disc:'−10 %', p18:'по расчёту', save:'Экономия 140 000 ₸', flag:true,
+    spec:[['Memory-пена с гелем','Принимает форму тела, не греет.'],['Латекс 30 мм','Мягче для плеч и бёдер.'],['Пена Elax','Упругая, не проседает годами.'],['Две жёсткости в одном','Своя половина каждому.'],['Под вас','Любой размер и состав.'],['Двойные пружины','Держат любой вес.']],
+    pics:['hero','full','side','hand'] },
+];
+const COMPARE = [
+  ['Две стороны: зима / лето',      [1,1,1,1]],
+  ['Армированные пружины',           [1,1,0,0]],
+  ['Пружины в карманах',             [0,0,1,1]],
+  ['Двойные пружины',                [0,0,0,1]],
+  ['Натуральный кокос',              ['10 мм','20 + 10 мм','20 мм',1]],
+  ['Латекс',                         [0,0,'20 мм × 2','30 мм']],
+  ['Memory-пена с гелем',            [0,0,0,1]],
+  ['Пена Elax',                      [0,0,0,1]],
+  ['Усиленный каркас / еврокаркас',  [0,1,1,1]],
+  ['Хлопковый чехол ручной работы',  [0,0,1,1]],
+  ['Две жёсткости в одном матрасе',  [0,0,0,1]],
+  ['Любой размер и состав',          [0,0,0,1]],
+  ['Цена, 1600 × 2000',              ['125 000 ₸','220 000 ₸','280 000 ₸','1 240 000 ₸']],
+];
+const GOODS = [
+  { id:'pillows', title:'Подушки', text:'Подушка держит шею на одной линии со спиной. Подберём высоту под вашу позу сна: на боку, на спине или на животе.',
+    tags:['Под позу сна','Разная высота','Съёмный чехол'], price:'— ₸',
+    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 26c0-9 8-14 18-14h56c10 0 18 5 18 14v28c0 9-8 14-18 14H32c-10 0-18-5-18-14z"/><path d="M14 40c10-6 20-6 30 0s20 6 32 0 20-6 30 0"/></svg>' },
+  { id:'toppers', title:'Топперы', text:'Тонкий матрас поверх основного. Делает спальное место мягче или ровнее, когда менять матрас ещё рано.',
+    tags:['Мягче или ровнее','Любой размер','На диван или кровать'], price:'— ₸',
+    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 34l26-14h74L84 34z"/><path d="M10 34v8l74 0 26-14v-8"/><path d="M84 34v8"/><path d="M10 50l26-12M10 58h74l26-14"/></svg>' },
+  { id:'bedding', title:'Одеяла и бельё', text:'Одеяла на зиму и на лето, постельное бельё и наматрасники. Ткани, в которых не жарко.',
+    tags:['Зимние и летние одеяла','Постельное бельё','Наматрасники'], price:'— ₸',
+    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c16-8 32 8 48 0s32-8 48 0v40c-16-8-32 8-48 0s-32-8-48 0z"/><path d="M12 42c16-8 32 8 48 0s32-8 48 0"/></svg>' },
+  { id:'beds', title:'Кровати и основания', text:'Основание держит матрас так же важно, как сам матрас. Подберём кровать или основание с ламелями под размер вашей модели.',
+    tags:['Кровати','Основания с ламелями','Под размер матраса'], price:'— ₸',
+    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 18v50M106 40v28M14 40h92M14 52h92"/><path d="M14 18h22a6 6 0 016 6v16"/><path d="M50 40v12M68 40v12M86 40v12"/></svg>' },
+];
+
+// ===== Рендер =====
+const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+const $ = s => document.querySelector(s);
+
+$('#models').innerHTML = MODELS.map(m => `
+  <article class="model reveal${m.flag?' flag':''}" id="m-${m.id}" style="--c:${m.c}">
+    <div class="gal">
+      <div class="main"><img src="img/${m.id}-${m.pics[0]}.webp" alt="${m.name}" loading="lazy"></div>
+      <div class="thumbs">${m.pics.map((p,i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${m.name}, фото ${i+1}" data-src="img/${m.id}-${p}.webp"><img src="img/${m.id}-${p}.webp" alt="" loading="lazy"></button>`).join('')}</div>
+    </div>
+    <div class="info">
+      <div class="row1"><span class="name">${m.name} · ${m.h}</span><span class="badge">${m.badge}</span></div>
+      <h3>${m.title}</h3>
+      <p class="who">${m.who}</p>
+      <ul class="spec">${m.spec.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
+      <div class="buy">
+        ${m.old?`<div class="deal"><span class="tag">${m.disc}</span><span class="was">было <s>${m.old} ₸</s></span></div>`:''}
+        <div class="price">${m.price} ₸</div>
+        <div class="sub"><span>за 1600 × 2000 · 1800 × 2000 — ${m.p18}</span>${m.save?`<span class="save">${m.save}</span>`:''}</div>
+        <div class="btns">
+          <a class="btn ${m.flag?'btn-fill':'btn-line'}" href="${wa(`Здравствуйте! Интересует матрас ${m.name}`)}" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+          ${m.flag?`<a class="btn btn-line" href="${wa('Здравствуйте! Хочу собрать Eluna Royal под себя. Мой вес и размер кровати:')}" target="_blank" rel="noopener">Собрать под себя</a>`:''}
+        </div>
+      </div>
+    </div>
+  </article>`).join('');
+
+document.querySelectorAll('.thumbs').forEach(t => t.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  t.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  t.parentElement.querySelector('.main img').src = b.dataset.src;
+}));
+
+const cell = (v, i) => {
+  const cls = (v === 0 ? 'n' : 'y') + (i === 3 ? ' col-royal' : '');
+  const txt = v === 1 ? '✓' : v === 0 ? '—' : v;
+  const sr = v === 1 ? '<span class="sr">есть</span>' : v === 0 ? '<span class="sr">нет</span>' : '';
+  return `<td class="${cls}">${txt}${sr}</td>`;
+};
+$('#ctbl').innerHTML = COMPARE.map(([k, v]) => `<tr><td>${k}</td>${v.map(cell).join('')}</tr>`).join('');
+
+$('#goodslist').innerHTML = GOODS.map(g => `
+  <article class="good reveal" id="${g.id}">
+    <div class="ill" aria-hidden="true">${g.svg}</div>
+    <div><h3>${g.title}</h3><p>${g.text}</p><ul>${g.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+    <div class="side"><div><div class="p">${g.price === '— ₸' ? 'Цена по запросу' : g.price}</div><small>подберём под ваш матрас</small></div>
+      <a class="btn btn-line" href="${wa(`Здравствуйте! Интересуют ${g.title.toLowerCase()} ELUNA`)}" target="_blank" rel="noopener">Узнать наличие</a></div>
+  </article>`).join('');
+
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+$('#factoryLink').href = FACTORY_URL;
+
+// меню
+const burger = $('.burger'), nav = $('#nav');
+burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+
+// подбор
+const REC = {
+  air:['Eluna Air','Лёгкий матрас для гостевой или детской: мягкий верх и две стороны. 125 000 ₸.'],
+  balance:['Eluna Balance','На каждую ночь: два слоя кокоса и армированные пружины держат спину ровно. 220 000 ₸.'],
+  prime:['Eluna Prime','Латекс и кокос с двух сторон, пружины в карманах — партнёр не будит. 280 000 ₸ со скидкой.'],
+  royal:['Eluna Royal','Соберём под ваш вес, можно сделать разную жёсткость для каждой половины. 1 240 000 ₸ со скидкой.'],
+};
+$('#qform').addEventListener('change', () => {
+  const f = new FormData($('#qform')); const who = f.get('who'), firm = f.get('firm'), goal = f.get('goal');
+  if (!who || !firm || !goal) return;
+  let r = 'balance';
+  if (goal === 'best' || firm === 'diff') r = 'royal';
+  else if (who === 'guest' && goal === 'price') r = 'air';
+  else if (who === 'two' || firm === 'hard' || goal === 'back') r = 'prime';
+  else if (firm === 'soft' && goal === 'price') r = 'air';
+  const [n, why] = REC[r];
+  $('#qname').textContent = n; $('#qwhy').textContent = why;
+  $('#qbtn').href = wa(`Здравствуйте! Подбор на сайте показал ${n}. Хочу уточнить детали.`); $('#qbtn').target = '_blank';
+  $('#qres').classList.add('on');
+});
+
+// появление при скролле
+const io = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+</script>
+<style>.ph{border-bottom:1px dashed var(--acc);color:var(--acc)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}td{position:relative}</style>
+</body>
+</html>
