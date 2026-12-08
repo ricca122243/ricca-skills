@@ -149,6 +149,8 @@ tbody tr:last-child td{border-bottom:0}
 .good{display:grid;grid-template-columns:260px 1fr auto;gap:36px;align-items:center;padding:30px 34px;border:1px solid var(--line);border-radius:26px;background:var(--card)}
 .good .ill{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(228,233,246,.08),transparent 70%),rgba(5,7,19,.5)}
 .good .ill svg{width:58%;color:#CFD6E6;opacity:.85}
+.good .ill.photo{overflow:hidden;background:#111}
+.good .ill.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 .good h3{font-size:28px}
 .good p{margin:10px 0 0;color:var(--mute);max-width:560px}
 .good ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
@@ -229,7 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .spec{grid-template-columns:1fr}
   .why{grid-template-columns:1fr}
   .good{grid-template-columns:1fr;padding:22px;gap:18px}
-  .good .ill{aspect-ratio:16/9}
+  .good .ill{aspect-ratio:4/3}
   .good .ill svg{width:34%}
   .qbox{padding:22px}
   .set{padding:24px}
@@ -299,20 +301,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="ill"><img src="img/prime-full.webp" alt="" loading="lazy"></div>
         <h3>Матрасы</h3><p>4 модели · от 125 000 ₸</p>
       </a>
-      <a class="cat" href="#pillows">
-        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 26c0-9 8-14 18-14h56c10 0 18 5 18 14v28c0 9-8 14-18 14H32c-10 0-18-5-18-14z"/><path d="M14 40c10-6 20-6 30 0s20 6 32 0 20-6 30 0"/></svg></div>
+      <a class="cat photo" href="#pillows">
+        <div class="ill"><img src="img/cat-pillows.webp" alt="" loading="lazy"></div>
         <h3>Подушки</h3><p>Под позу сна</p>
       </a>
-      <a class="cat" href="#toppers">
-        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 34l26-14h74L84 34z"/><path d="M10 34v8l74 0 26-14v-8"/><path d="M84 34v8"/><path d="M10 50l26-12M10 58h74l26-14"/></svg></div>
+      <a class="cat photo" href="#toppers">
+        <div class="ill"><img src="img/cat-toppers.webp" alt="" loading="lazy"></div>
         <h3>Топперы</h3><p>Мягче старый матрас</p>
       </a>
-      <a class="cat" href="#bedding">
-        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c16-8 32 8 48 0s32-8 48 0v40c-16-8-32 8-48 0s-32-8-48 0z"/><path d="M12 42c16-8 32 8 48 0s32-8 48 0"/></svg></div>
+      <a class="cat photo" href="#bedding">
+        <div class="ill"><img src="img/cat-bedding.webp" alt="" loading="lazy"></div>
         <h3>Одеяла и бельё</h3><p>Тёплое и дышащее</p>
       </a>
-      <a class="cat" href="#beds">
-        <div class="ill"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 18v50M106 40v28M14 40h92M14 52h92"/><path d="M14 18h22a6 6 0 016 6v16"/><path d="M50 40v12M68 40v12M86 40v12"/></svg></div>
+      <a class="cat photo" href="#beds">
+        <div class="ill"><img src="img/cat-beds.webp" alt="" loading="lazy"></div>
         <h3>Кровати и основания</h3><p>Под размер матраса</p>
       </a>
     </div>
@@ -505,18 +507,14 @@ const COMPARE = [
   ['Цена, 1600 × 2000',              ['125 000 ₸','220 000 ₸','280 000 ₸','1 240 000 ₸']],
 ];
 const GOODS = [
-  { id:'pillows', title:'Подушки', text:'Подушка держит шею на одной линии со спиной. Подберём высоту под вашу позу сна: на боку, на спине или на животе.',
-    tags:['Под позу сна','Разная высота','Съёмный чехол'], price:'— ₸',
-    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 26c0-9 8-14 18-14h56c10 0 18 5 18 14v28c0 9-8 14-18 14H32c-10 0-18-5-18-14z"/><path d="M14 40c10-6 20-6 30 0s20 6 32 0 20-6 30 0"/></svg>' },
-  { id:'toppers', title:'Топперы', text:'Тонкий матрас поверх основного. Делает спальное место мягче или ровнее, когда менять матрас ещё рано.',
-    tags:['Мягче или ровнее','Любой размер','На диван или кровать'], price:'— ₸',
-    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 34l26-14h74L84 34z"/><path d="M10 34v8l74 0 26-14v-8"/><path d="M84 34v8"/><path d="M10 50l26-12M10 58h74l26-14"/></svg>' },
-  { id:'bedding', title:'Одеяла и бельё', text:'Одеяла на зиму и на лето, постельное бельё и наматрасники. Ткани, в которых не жарко.',
-    tags:['Зимние и летние одеяла','Постельное бельё','Наматрасники'], price:'— ₸',
-    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c16-8 32 8 48 0s32-8 48 0v40c-16-8-32 8-48 0s-32-8-48 0z"/><path d="M12 42c16-8 32 8 48 0s32-8 48 0"/></svg>' },
-  { id:'beds', title:'Кровати и основания', text:'Основание держит матрас так же важно, как сам матрас. Подберём кровать или основание с ламелями под размер вашей модели.',
-    tags:['Кровати','Основания с ламелями','Под размер матраса'], price:'— ₸',
-    svg:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 18v50M106 40v28M14 40h92M14 52h92"/><path d="M14 18h22a6 6 0 016 6v16"/><path d="M50 40v12M68 40v12M86 40v12"/></svg>' },
+  { id:'pillows', img:'img/cat-pillows.webp', title:'Подушки', text:'Подушка держит шею на одной линии со спиной. Подберём высоту под вашу позу сна: на боку, на спине или на животе.',
+    tags:['Под позу сна','Разная высота','Съёмный чехол'], price:'— ₸' },
+  { id:'toppers', img:'img/cat-toppers.webp', title:'Топперы', text:'Тонкий матрас поверх основного. Делает спальное место мягче или ровнее, когда менять матрас ещё рано.',
+    tags:['Мягче или ровнее','Любой размер','На диван или кровать'], price:'— ₸' },
+  { id:'bedding', img:'img/cat-bedding.webp', title:'Одеяла и бельё', text:'Одеяла на зиму и на лето, постельное бельё и наматрасники. Ткани, в которых не жарко.',
+    tags:['Зимние и летние одеяла','Постельное бельё','Наматрасники'], price:'— ₸' },
+  { id:'beds', img:'img/cat-beds.webp', title:'Кровати и основания', text:'Основание держит матрас так же важно, как сам матрас. Подберём кровать или основание с ламелями под размер вашей модели.',
+    tags:['Кровати','Основания с ламелями','Под размер матраса'], price:'— ₸' },
 ];
 
 // ===== Рендер =====
@@ -562,7 +560,7 @@ $('#ctbl').innerHTML = COMPARE.map(([k, v]) => `<tr><td>${k}</td>${v.map(cell).j
 
 $('#goodslist').innerHTML = GOODS.map(g => `
   <article class="good reveal" id="${g.id}">
-    <div class="ill" aria-hidden="true">${g.svg}</div>
+    <div class="ill photo"><img src="${g.img}" alt="${g.title} ELUNA" loading="lazy"></div>
     <div><h3>${g.title}</h3><p>${g.text}</p><ul>${g.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div class="side"><div><div class="p">${g.price === '— ₸' ? 'Цена по запросу' : g.price}</div><small>подберём под ваш матрас</small></div>
       <a class="btn btn-line" href="${wa(`Здравствуйте! Интересуют ${g.title.toLowerCase()} ELUNA`)}" target="_blank" rel="noopener">Узнать наличие</a></div>
